@@ -294,8 +294,8 @@ function desenharPalco(dt) {
     if (R.brado > 0) { c.strokeStyle = '#ffc24d'; c.lineWidth = escala; c.globalAlpha = 0.5 + Math.sin(agora * 8) * 0.2; c.beginPath(); c.ellipse(sx(h.x), sy(h.y) - T * 0.4, T * 0.8, T * 0.8, 0, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1; }
     const anda = h.andando ? Math.abs(Math.sin(agora * 12)) * escala * 1.5 : Math.sin(agora * 3) * escala * 0.5;
     const golpe = h.golpeT > 0 ? h.face * escala * 4 : 0;
-    boneco(CLASSE.sprite, sx(h.x) + golpe, sy(h.y) - anda, 1.15, h.face, false, morto ? 1.4 : 0, morto ? 0.45 : 1);
-    if (!morto) barra(sx(h.x), sy(h.y) - T * 1.25, T * 0.9, R.vida / R.st.vida, '#5fd17a');
+    desenharHeroiVisual(c, montarHeroi(S.equip, S.asasPrevia, CLASSE.visual), sx(h.x) + golpe, sy(h.y) - anda, T * 1.75, h.face, agora, { gira: morto ? 1.4 : 0, alfa: morto ? 0.45 : 1 });
+    if (!morto) barra(sx(h.x), sy(h.y) - T * 1.45, T * 0.9, R.vida / R.st.vida, '#5fd17a');
   }
 
   // drops no chão
@@ -430,7 +430,20 @@ function renderHeroi() {
         <button class="btn" data-sk-off="${id}" ${bloq ? 'disabled' : ''}>${off ? 'Ligar' : 'Tirar'}</button>
       </div></div>`;
   }).join('');
+  const V = montarHeroi(S.equip, S.asasPrevia, CLASSE.visual);
+  const nomeSet = V.setTier >= 0 ? `Conjunto ${SETS_VISUAIS[V.setTier]} completo` : V.nomeSet ? `Visual ${V.nomeSet} · ${V.pecasSet}/5 peças` : 'Sem armadura';
+  const asasBt = [['', 'Nenhuma'], ...Object.entries(ASAS).map(([k, a]) => [k, a.nome.replace('Asas ', '').replace(/^d[eo] /, '')])]
+    .map(([k, n]) => `<button class="btn ${(S.asasPrevia || '') === k ? 'prim' : ''}" data-asas="${k}">${n}</button>`).join('');
   $('#aba-heroi').innerHTML = `
+    <div class="card retrato">
+      <canvas id="retrato" width="192" height="192"></canvas>
+      <div class="retrato-info">
+        <b>${CLASSE.nome}</b>
+        <span>${nomeSet}</span>
+        <small>Cada peça muda o visual. Refino brilha: +3 âmbar, +4 brasa, +5 chama fria.${V.setTier >= 0 ? '' : ' 5 peças da mesma faixa ganham o selo do conjunto.'}</small>
+        <div class="asas-prev"><small>Prévia das asas (ainda não dá pra ganhar):</small><div>${asasBt}</div></div>
+      </div>
+    </div>
     <div class="card">
       <div class="pontos"><span>Pontos pra distribuir: <b>${S.pontos}</b></span>
         <button class="btn prim" id="auto" ${S.pontos < 1 ? 'disabled' : ''}>Auto</button></div>
@@ -457,7 +470,15 @@ function renderHeroi() {
       <button class="btn perigo" id="apagar">Recomeçar</button></div>
     <p class="dica" style="margin-top:14px">Abates: ${fmt(S.stats.abates)} · Mortes: ${fmt(S.stats.mortes)} · Refinos: ${fmt(S.stats.refinos)}${S.chefeVencido ? ' · 🏆 Bispo de Cera vencido' : ''}</p>`;
 }
+function desenharRetrato(t) {
+  const cv = document.getElementById('retrato'); if (!cv) return;
+  const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, cv.width, cv.height);
+  desenharHeroiVisual(g, montarHeroi(S.equip, S.asasPrevia, CLASSE.visual), cv.width / 2, cv.height - 14, cv.width * 0.9, 1, t);
+}
 $('#aba-heroi').addEventListener('click', e => {
+  const ba = e.target.closest('[data-asas]');
+  if (ba) { S.asasPrevia = ba.dataset.asas || null; marcar('heroi'); salvar(); return; }
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.add) {
     const q = Math.min(S.pontos, +b.dataset.q); S.attr[b.dataset.add] += q; S.pontos -= q; R.st = calcStats(S);
@@ -707,6 +728,7 @@ function quadro() {
   while (dt > 0) { const p = Math.min(dt, 0.1); tick(p); dt -= p; }
   processarEventos();
   desenharPalco(dtVis);
+  if (abaAtual === 'heroi') desenharRetrato(agora / 1000);
   if (agora - ultimoDom > 120) { desenharBarras(); renderAbas(); ultimoDom = agora; }
   if (Date.now() - ultimoSave > 5000) { salvar(); ultimoSave = Date.now(); }
   requestAnimationFrame(quadro);
@@ -718,7 +740,7 @@ function iniciar() {
   const primeiraVez = !S;
   if (!S) S = novoJogo();
   // compat: garante campos novos
-  S.skillsOff = S.skillsOff || []; S.stats = S.stats || { abates: 0, mortes: 0, refinos: 0 };
+  S.skillsOff = S.skillsOff || []; S.asasPrevia = S.asasPrevia || null; S.stats = S.stats || { abates: 0, mortes: 0, refinos: 0 };
   resetLuta();
   if (!primeiraVez) {
     const fora = (Date.now() - (S.ultimo || Date.now())) / 1000;

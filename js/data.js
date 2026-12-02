@@ -48,7 +48,8 @@ const CLASSE = {
   auto: { For: 0.5, Des: 0.1, Vig: 0.4, Ess: 0 }, // perfil do botão "auto"
   peso: { For: 1.0, Des: 0.2, Ess: 0 },           // peso no poder de ataque
   mult_armadura: 1.3,
-  sprite: 'heroi-vigia', // arte em js/sprites.js ou assets/sprites/heroi-vigia.png
+  sprite: 'heroi-vigia', // ícone (js/sprites.js); o boneco no mapa é montado em camadas (js/visual.js)
+  visual: 'vigia',       // pasta das camadas: assets/sprites/heroi/vigia/
 };
 
 // Skills do Vigia (aba Skills). tipo: ativa | passiva | defensiva

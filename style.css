@@ -183,3 +183,13 @@ textarea{width:100%;height:120px;background:#0b080d;color:var(--txt);border:1px 
 .resumo{font-size:16px;line-height:1.7}
 .resumo b{color:var(--ambar)}
 .chance{font-size:28px;text-align:center;margin:10px 0;color:var(--ambar)}
+
+/* retrato do herói (aba Herói) */
+.retrato{display:flex;gap:12px;align-items:flex-start}
+.retrato canvas{width:132px;height:132px;flex:none;image-rendering:pixelated;background:radial-gradient(circle at 50% 70%,#2a2233,#120d16 70%);border-radius:10px}
+.retrato-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.retrato-info b{font-size:1.05rem;color:var(--ouro,#ffc24d)}
+.retrato-info small{color:var(--txt3,#8a8296);line-height:1.3}
+.asas-prev{margin-top:4px}
+.asas-prev div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.asas-prev .btn{padding:4px 8px;font-size:.8rem}
