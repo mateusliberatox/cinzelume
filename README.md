@@ -12,9 +12,9 @@ Os números vêm da planilha de balanceamento v0.1. Pra rebalancear, mexa em `js
 
 ## Trocar a arte
 
-A arte é provisória. Os sprites ficam em `assets/sprites/`. Pra trocar, gere a imagem nova
-(PNG ou SVG, fundo transparente, 64x64) e salve com o **mesmo nome do arquivo**. Se for PNG,
-troque a extensão `.svg` por `.png` em `js/game.js` (busque por `assets/sprites/`) e em `js/data.js` (sprite do herói).
+A arte é provisória e é desenhada pelo código (`js/sprites.js`). Pra trocar, gere a imagem nova
+(PNG, fundo transparente, 64x64) e salve em `assets/sprites/<id>.png`, por exemplo `heroi-vigia.png` ou `bispo-de-cera.png`.
+Os ids estão no topo de `js/sprites.js`. O jogo usa o PNG sozinho quando ele existe.
 
 ## Rodar
 

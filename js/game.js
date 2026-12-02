@@ -466,7 +466,7 @@ function desenharMonstros() {
     if (!el) {
       el = document.createElement('div');
       el.className = 'mon ' + m.tipo.toLowerCase();
-      el.innerHTML = `<div class="hp"><i></i></div><img src="assets/sprites/${m.def.id}.svg" alt="${m.def.nome}">`;
+      el.innerHTML = `<div class="hp"><i></i></div><img src="${sprite(m.def.id)}" data-sprite="${m.def.id}" alt="${m.def.nome}">`;
       cont.appendChild(el); monEls.set(m.uid, el);
     }
     const p = posMonstro(i, R.mons.length, m.tipo);
@@ -817,7 +817,7 @@ function abrirItem(item, slotEquipado) {
 function renderMapas() {
   const cards = MAPAS.map(m => {
     const bloq = S.nivel < m.nivel_min, atual = S.mapa === m.id && R.modo === 'mapa';
-    const mons = m.monstros.map(x => `<div><img src="assets/sprites/${x.id}.svg" alt="">${x.nome} <small style="color:var(--txt3)">nv${x.nivel}${x.tipo === 'Elite' ? ' · elite' : ''}</small></div>`).join('');
+    const mons = m.monstros.map(x => `<div><img src="${sprite(x.id)}" data-sprite="${x.id}" alt="">${x.nome} <small style="color:var(--txt3)">nv${x.nivel}${x.tipo === 'Elite' ? ' · elite' : ''}</small></div>`).join('');
     return `<div class="mapa ${atual ? 'atual' : ''} ${bloq ? 'bloq' : ''}">
       <div class="faixa" style="background:${m.fundo}"><b>${m.nome}</b><span>Nv ${m.faixa}</span></div>
       <div class="corpo"><div class="mons">${mons}</div>
@@ -829,7 +829,7 @@ function renderMapas() {
   const bloqC = S.nivel < CHEFE.nivel_libera;
   const chefe = `<div class="mapa chefe ${bloqC ? 'bloq' : ''}">
     <div class="faixa"><b>👑 ${CHEFE.nome}</b><span>Chefe · nv ${CHEFE.nivel}</span></div>
-    <div class="corpo"><div class="mons"><div><img src="assets/sprites/${CHEFE.id}.svg" alt="">Fim das Catacumbas de Vela</div></div>
+    <div class="corpo"><div class="mons"><div><img src="${sprite(CHEFE.id)}" data-sprite="${CHEFE.id}" alt="">Fim das Catacumbas de Vela</div></div>
     <p class="dica">Você tem ${CHEFE.tempo_limite} s pra derrubar. Vencer ele é zerar o protótipo.${S.chefeVencido ? ' 🏆 Já vencido.' : ''}</p>
     ${R.modo === 'chefe' ? '<button class="btn" disabled style="width:100%">Lutando...</button>'
       : bloqC ? `<button class="btn" disabled style="width:100%">🔒 Libera no nível ${CHEFE.nivel_libera}</button>`
@@ -909,7 +909,7 @@ function loop() {
 }
 
 function iniciar() {
-  $('#heroi-img').src = CLASSE.sprite;
+  $('#heroi-img').src = sprite(CLASSE.sprite); $('#heroi-img').dataset.sprite = CLASSE.sprite;
   S = carregar();
   const primeiraVez = !S;
   if (!S) S = novoJogo();
