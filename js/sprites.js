@@ -32,6 +32,9 @@ const ARTE = {
   'ossudo-acorrentado': ['humano', { B: '#d9d2c1', E: '#ff3b3b', D: '#7a7466' }],
   'carnical-de-cera': ['humano', { B: '#e9dcb0', E: '#ff8c1a', D: '#b59d5a' }],
   'sacerdote-sem-rosto': ['humano', { B: '#1d1a24', E: '#1d1a24', D: '#5a1a2e' }],
+  'npc-ferreiro': ['humano', { B: '#c98b5a', E: '#2a1a12', D: '#4a3a30' }],
+  'npc-mercadora': ['humano', { B: '#d9a982', E: '#2a1a12', D: '#2f6b4a' }],
+  'npc-guarda': ['heroi', { S: '#9aa0ad', E: '#2a1a12', R: '#2e3f6b', M: '#6b7080', C: '#ffd34d', A: '#c9ccd4', H: '#6b4423' }],
   'bispo-de-cera': ['chefe', { B: '#efe3bd', E: '#ff5a1f', D: '#6e1e2e', C: '#ffd34d' }],
 };
 
