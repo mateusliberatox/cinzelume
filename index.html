@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#120d16">
+<title>Cinzelume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ===== COMBATE ===== -->
+  <section id="topo">
+    <header id="hud">
+      <div class="hud-l">
+        <span id="hud-nivel">Nv 1</span>
+        <span id="hud-mapa">Campos de Cinza</span>
+      </div>
+      <div class="hud-r">
+        <span title="Brasas" class="moeda">🔥 <b id="hud-brasas">0</b></span>
+        <span title="Pedras de Têmpera" class="moeda">🪨 <b id="hud-pedras">0</b></span>
+        <span title="Poções" class="moeda">🧪 <b id="hud-pocoes">0</b></span>
+      </div>
+    </header>
+    <div id="palco">
+      <div id="chao"></div>
+      <div id="heroi"><img id="heroi-img" alt="Vigia de Ferro"><div id="brado-aura"></div></div>
+      <div id="monstros"></div>
+      <div id="fx"></div>
+      <div id="aviso-palco"></div>
+      <div id="chefe-timer" hidden></div>
+    </div>
+    <div id="barras">
+      <div class="barra"><div id="b-vida" class="enche vida"></div><span id="t-vida">Vida</span></div>
+      <div class="barra fina"><div id="b-furia" class="enche furia"></div><span id="t-furia">Fúria</span></div>
+      <div class="barra fina"><div id="b-xp" class="enche xp"></div><span id="t-xp">XP</span></div>
+      <div id="cds"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABAS ===== -->
+  <nav id="abas">
+    <button data-aba="heroi" class="ativa">Herói <i id="badge-pontos" hidden></i></button>
+    <button data-aba="inv">Inventário <i id="badge-inv" hidden></i></button>
+    <button data-aba="mapas">Mapas</button>
+  </nav>
+  <main id="painel">
+    <section id="aba-heroi" class="aba ativa"></section>
+    <section id="aba-inv" class="aba"></section>
+    <section id="aba-mapas" class="aba"></section>
+  </main>
+</div>
+
+<div id="toasts"></div>
+<div id="modal" hidden><div id="modal-caixa"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
